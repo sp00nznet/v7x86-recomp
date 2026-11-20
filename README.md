@@ -68,7 +68,7 @@ for now); one uid for everything.
     sh tools/build_all.sh                         # build them
     tools/v7 /bin/sh                              # a V7 shell (# prompt)
     sh tools/native.sh cat echo wc ...; sh tools/gate.sh
-    py -3 tools/selfhost.py | tr -d '' > work/selfhost.sh
+    py -3 tools/selfhost.py | tr -d '\r' > work/selfhost.sh
     sh tools/capture.sh work/selfhost.sh          # lifts what a run reaches, repeats
 
 The distribution is not in this repository and neither is anything generated

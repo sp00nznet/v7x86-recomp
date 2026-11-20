@@ -3,7 +3,7 @@
 recipe (usr/src/cmd/cmake: `cc -n -s -O x.c -o x`), and compare each with
 the binary it installed. Writes the V7 shell script to run:
 
-    py -3 tools/selfhost.py | tr -d '' > work/selfhost.sh
+    py -3 tools/selfhost.py | tr -d '\r' > work/selfhost.sh
     tools/v7 /bin/sh < work/selfhost.sh      (via tools/capture.sh to lift as needed)
 """
 import os
