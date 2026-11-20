@@ -1,0 +1,6 @@
+#!/bin/sh
+# Run a lifted V7 program: tools/v7 /bin/sh  (Linux/WSL)
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+export V7ROOT=${V7ROOT:-$HERE/work/root} V7BIN=${V7BIN:-$HERE/work/bin}
+p=$1
+exec "$V7BIN/by-name/$(echo "${p#/}" | tr / _)" "$@"
