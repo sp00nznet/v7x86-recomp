@@ -39,12 +39,26 @@ and documented by the kernel source itself.
 
 ## Status
 
-- `sh` runs scripts and pipelines; `ls`, `ls -l`, `cat`, `pwd`, `cd`, `wc`,
-  `cal`, `sed`, `ed` work.
-- Gate (`tools/gate.sh`): 36 cases over 18 programs, lifted distribution
-  binary vs. the same source compiled on the host: 34 pass, 2 skipped where
-  the host build of the V7 source faults (it relies on writable string
-  constants).
+- `tools/v7 /bin/sh` gives the V7 `#` prompt in a terminal; scripts,
+  pipelines, here documents, `cd`/`pwd` work. `ls -l`, `cat`, `ed`, `date`,
+  `who`, `cal`, `sed` and the rest of /bin run as lifted code.
+- `cc` works end to end: the lifted driver runs the lifted cpp, ACK C front
+  end, optimiser, code generator, `as` and `ld`.
+- **Gate A** (`tools/gate.sh`): 36 cases over 18 programs, lifted
+  distribution binary vs. the same V7 source compiled on the host: 34 pass,
+  2 skipped where the host build of the V7 source faults (V7 code that
+  writes string constants or reads past them).
+- **Gate B** (`tools/selfhost.py`): every single-file command in
+  `usr/src/cmd/cmake` rebuilt with the lifted `cc -n -s -O` by the
+  distribution's own recipe and compared with the installed binary:
+  **113 of 113 byte-identical**. The whole lifted toolchain has to be right
+  for that.
+
+Left to do: a program built at run time (`cc` output) runs only after it is
+lifted (`v7: ./a.out has not been lifted`, recorded in work/missing.txt);
+`init`/`getty`/`login` (one user, root, here); raw tty modes (`stty raw`
+is accepted and ignored); a Windows host (fork is the host's, so Linux/WSL
+for now); one uid for everything.
 
 ## Use (Linux or WSL)
 
@@ -54,6 +68,8 @@ and documented by the kernel source itself.
     sh tools/build_all.sh                         # build them
     tools/v7 /bin/sh                              # a V7 shell (# prompt)
     sh tools/native.sh cat echo wc ...; sh tools/gate.sh
+    py -3 tools/selfhost.py | tr -d "" > work/selfhost.sh
+    sh tools/capture.sh work/selfhost.sh          # lifts what a run reaches, repeats
 
 The distribution is not in this repository and neither is anything generated
 from it: `work/` is ignored.

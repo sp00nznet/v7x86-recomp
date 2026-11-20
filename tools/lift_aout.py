@@ -81,7 +81,7 @@ def discover(md, img, ts, entry, seeds):
                     # pass; lift arms into their parent body if that matters.
                     if ins.mnemonic == 'mov' and ins.op_str.startswith('ebx, 0x'):
                         t = ins.operands[1].imm & 0xFFFFFFFF
-                        if ts <= t < len(img) - 8:
+                        if 0 < t < len(img) - 12:   # tables sit in data, or in text (OMAGIC)
                             # {default, n, (value, label) x n} for a sparse
                             # switch, {default, low, high - low, label x (high - low + 1)} for a dense one; the
                             # helper says which, and extra entries cost nothing
