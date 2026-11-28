@@ -1,0 +1,18 @@
+# The installer for this commit (recomp-launcher with launcher/launcher.json),
+# for Linux: setup.sh runs on Linux only. It holds nothing from V7/x86: it
+# builds from the player's own copy of the distribution. A private repo: run
+# by hand only (REPO_RULES section 8).
+name: installer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    uses: sp00nznet/recomp-launcher/.github/workflows/installer.yml@main
+    with:
+      name: V7x86-Recomp-Installer
+      platforms: linux

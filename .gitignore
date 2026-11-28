@@ -1,2 +1,6 @@
 work/
 __pycache__/
+
+# Made by setup.sh
+setup.log
+V7 shell.sh

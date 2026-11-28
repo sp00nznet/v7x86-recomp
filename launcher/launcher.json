@@ -1,0 +1,17 @@
+{
+  "title": "Seventh Edition Unix (V7/x86)",
+  "repo": "sp00nznet/v7x86-recomp",
+  "accent": "#4a7a4a",
+  "note": {
+    "linux": "Linux only (on Windows, use WSL and ./setup.sh). Point it at the folder holding v7x86-0.8a-all.tar.xz, from nordier.com. It needs python3 with capstone, gcc, git, xz and bzip2 from your package manager; if any are missing it says which, with the command to install them. The lift and the build take a few minutes."
+  },
+  "game": {
+    "name": "V7/x86 0.8a (v7x86-0.8a-all.tar.xz)",
+    "files": ["v7x86-0.8a-all.tar.xz"],
+    "get": "https://www.nordier.com/v7x86/"
+  },
+  "setup": {
+    "linux": ["sh", "setup.sh", "--yes", "--dist", "{game}"]
+  },
+  "play": "V7 shell.sh"
+}

@@ -4,13 +4,17 @@ Linux or WSL only: fork is the host's.
 
 ## Steps
 
+`./setup.sh` runs these, skipping what is done (README, Getting Started):
+
+    git clone -b v7x86 https://github.com/sp00nznet/pcrecomp ../pcrecomp-v7
+    mkdir -p work/dl work/root
     tar xJf v7x86-0.8a-all.tar.xz -C work/dl      # from nordier.com, see below
-    mkdir work/root && tar xjf work/dl/.../releases/v7x86-0.8a.tar.bz2 -C work/root
-    py -3 tools/lift_all.py                       # lift every a.out
+    tar xjf work/dl/v7x86-0.8a-all/releases/v7x86-0.8a.tar.bz2 -C work/root
+    python3 tools/lift_all.py                     # lift every a.out
     sh tools/build_all.sh                         # build them
     tools/v7 /bin/sh                              # a V7 shell (# prompt)
     sh tools/native.sh cat echo wc ...; sh tools/gate.sh
-    py -3 tools/selfhost.py | tr -d '\r' > work/selfhost.sh
+    python3 tools/selfhost.py > work/selfhost.sh
     sh tools/capture.sh work/selfhost.sh          # lifts what a run reaches, repeats
 
 The distribution is not in this repository and neither is anything generated

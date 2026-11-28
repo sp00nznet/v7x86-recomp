@@ -21,19 +21,61 @@ point: a correctness test for the lifter.
 You need the V7/x86 distribution, `v7x86-0.8a-all.tar.xz` from
 [nordier.com](https://www.nordier.com/v7x86/); nothing from it is in this
 repository (`work/` is ignored), and everything is built on your machine from
-your copy. Linux or WSL only. The checksums and how the lifter and the
-system-call layer work are in [docs/building.md](docs/building.md).
+your copy. Linux or WSL only: each V7 process is a host process made by the
+host's `fork`. The checksums and how the lifter and the system-call layer work
+are in [docs/building.md](docs/building.md).
+
+### The installer
+
+Not offered yet. The installer (recomp-launcher, Linux) downloads this
+repository from GitHub as it builds, so it needs the repository to be public;
+`launcher/launcher.json` and the **installer** workflow (run by hand) are ready
+for then. Until then, use the setup script.
+
+### The setup script
+
+1. Download this repository onto Linux, or into WSL's own filesystem (`~/`,
+   not `/mnt/c`: two files in the root tree differ only in case).
+2. Put `v7x86-0.8a-all.tar.xz` in `~/Downloads` or in this folder (or give it
+   with `--dist PATH`).
+3. Run `./setup.sh`, then `./V7\ shell.sh` for a V7 shell (`#` prompt; Ctrl-D
+   leaves).
+
+It checks the tools and names any that are missing with the command that
+installs them (a minimal Debian has no `bzip2`), checks the distribution's
+SHA-256, unpacks it, clones pcrecomp's `v7x86` branch beside this folder when
+it is not there, lifts and builds every a.out, and checks that the lifted
+shell answers. A rerun skips the finished steps; the details go to
+`setup.log`. From a fresh clone it ends with:
+
+    [5/7] Lifting every a.out to C (a few minutes)
+      Lifting...
+      237 programs lifted
+
+    [6/7] Building them
+      Compiling...
+
+    [7/7] Checking that the V7 shell runs, and making the shortcut
+      /bin/sh: hello from V7
 
 ### Step by step
 
+Python 3 with `capstone`, gcc, git, xz and bzip2 (Debian, Ubuntu, WSL:
+`sudo apt install python3 python3-capstone gcc git xz-utils bzip2`):
+
+    git clone -b v7x86 https://github.com/sp00nznet/pcrecomp ../pcrecomp-v7
+    mkdir -p work/dl work/root
     tar xJf v7x86-0.8a-all.tar.xz -C work/dl      # from nordier.com
-    mkdir work/root && tar xjf work/dl/.../releases/v7x86-0.8a.tar.bz2 -C work/root
-    py -3 tools/lift_all.py                       # lift every a.out
+    tar xjf work/dl/v7x86-0.8a-all/releases/v7x86-0.8a.tar.bz2 -C work/root
+    python3 tools/lift_all.py                     # lift every a.out
     sh tools/build_all.sh                         # build them
     tools/v7 /bin/sh                              # a V7 shell (# prompt)
     sh tools/native.sh cat echo wc ...; sh tools/gate.sh
-    py -3 tools/selfhost.py | tr -d '\r' > work/selfhost.sh
+    python3 tools/selfhost.py > work/selfhost.sh
     sh tools/capture.sh work/selfhost.sh          # lifts what a run reaches, repeats
+
+`PCRECOMP` points the scripts at a pcrecomp checkout elsewhere. On a fresh
+Debian 13 VM the gate gives `gate: 34 passed, 0 failed, 2 skipped`.
 
 ## Status
 
