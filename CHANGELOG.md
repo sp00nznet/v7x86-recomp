@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-04
+
 ### Added
 - The V7/x86 0.8a userland on pcrecomp's `v7x86` branch: an a.out lifter
   (`tools/lift_aout.py`, `tools/lift_all.py`), the V7 system-call layer
