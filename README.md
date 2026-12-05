@@ -27,10 +27,12 @@ are in [docs/building.md](docs/building.md).
 
 ### The installer
 
-Download the installer for your system from the
-[latest release](https://github.com/sp00nznet/v7x86-recomp/releases/latest) and run
-it. It finds your copy (or asks for the folder), downloads this repository and
-builds it with the setup script below, so the result is the same.
+Linux only. Download `V7x86-Recomp-Installer-linux-x64.tar.gz` from the
+[latest release](https://github.com/sp00nznet/v7x86-recomp/releases/latest),
+unpack it and run it, then point it at the folder holding
+`v7x86-0.8a-all.tar.xz`. It downloads this repository and builds it with the
+setup script below, so the result is the same. On Windows, use WSL and the
+setup script.
 
 ### The setup script
 
@@ -79,7 +81,7 @@ Debian 13 VM the gate gives `gate: 34 passed, 0 failed, 2 skipped`.
 
 ## Status
 
-**No release yet; a working shell and compiler.** Scripts, pipelines, here
+**v0.1.0; a working shell and compiler.** Scripts, pipelines, here
 documents and `cd`/`pwd` work; `ls -l`, `cat`, `ed`, `date`, `who`, `cal`,
 `sed` and the rest of /bin run as lifted code. The whole toolchain is lifted:
 `cc` works end to end, the lifted driver running the lifted cpp, ACK C front
